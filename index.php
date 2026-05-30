@@ -5,76 +5,83 @@ $query = mysqli_query($con, "SELECT * FROM dosen");
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Dosen</title>
 
     <style>
         body{
             font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            padding: 30px;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container{
+            width: 80%;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
         }
 
         h2{
             text-align: center;
             color: #333;
+            margin-bottom: 25px;
         }
 
         table{
-            width: 70%;
-            margin: auto;
+            width: 100%;
             border-collapse: collapse;
-            background-color: white;
         }
 
-        th{
-            background-color: #56ce8e;
+        table th{
+            background: #0f8f16;
             color: white;
-            padding: 10px;
-        }
-
-        td{
-            padding: 10px;
+            padding: 14px;
             text-align: center;
-            border: 1px solid #ddd;
         }
 
-        tr:nth-child(even){
-            background-color: #f9f9f9;
+        table td{
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
         }
 
-        tr:hover{
-            background-color: #f1f1f1;
+        .id{
+            text-align: center;
+            font-weight: bold;
         }
     </style>
-
 </head>
 <body>
 
+<div class="container">
+
     <h2>Data Dosen</h2>
 
-    <table>
-        <tr>
-            <th>No</th>
-            <th>Nama Dosen</th>
-            <th>Mata Kuliah</th>
-        </tr>
+   <table>
+    <tr>
+        <th>ID</th>
+        <th>Nama Dosen</th>
+        <th>Mata Kuliah</th>
+    </tr>
 
-        <?php
-        $no = 1;
-        while($data = mysqli_fetch_array($query)) {
-        ?>
+    <?php while($data = mysqli_fetch_array($query)) { ?>
 
-        <tr>
-            <td><?= $no++ ?></td>
-            <td><?= $data['nama_dosen'] ?></td>
-            <td><?= $data['mata_kuliah'] ?></td>
-        </tr>
+    <tr>
+        <td class="id"><?= $data['id_dosen'] ?></td>
+        <td><?= $data['nama_dosen'] ?></td>
+        <td><?= $data['mata_kuliah'] ?></td>
+    </tr>
 
-        <?php } ?>
+    <?php } ?>
 
-    </table>
+</table>
+
+</div>
 
 </body>
 </html>
